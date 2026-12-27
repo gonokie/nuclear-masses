@@ -19,20 +19,19 @@ Data: Table A1 of arXiv 2505.09914v2, 55 nuclei that were estimates in AME2020.
 
 # Update: values checked against the original papers
 
-Made AFTER seeing the first result, so this is a correction, not a second blind test. The rules and scoring script are unchanged. 37 of 55 values were read from the original papers (`data/original_values.csv`). Six of them differ from Table A1 by 110 to 190 keV: Y-104, Mo-112, Tc-115, Ag-95, Ce-152, Ce-153. The cause is unknown.
+Made AFTER seeing the first result, so this is a correction, not a second blind test. The rules and scoring script are unchanged. 41 of 55 values were read from the original papers (`data/original_values.csv`). Six of them differ from Table A1 by 110 to 190 keV: Y-104, Mo-112, Tc-115, Ag-95, Ce-152, Ce-153. The offset is 1.139 keV per nucleon in five of them and 1.147 in Ag-95, so it looks like a unit conversion slip (`analysis/table_errors.py`). The exact cause is not known.
 
 | Prediction | Table A1 as printed | Corrected |
 |---|---|---|
 | H1: within 1 sigma | 44 of 55 (80%) | 44 of 55 (80%) |
 | H2: region heavier | 9 of 11, p = 0.033 | 11 of 11, p = 0.0005 |
-| H3: gain from correction | 52 keV [-29, +114] | 74 keV [+15, +123] |
+| H3: gain from correction | 52 keV [-29, +114] | 75 keV [+16, +123] |
 
 Stress tests on H2:
 
 - Without Ce-154 and Zr-106, seen beforehand: 9 of 9, p = 0.002.
-- Only values checked against originals: 7 of 7, p = 0.008.
-- Both conditions: 5 of 5, p = 0.031.
-- Using an older Tc-115 value (-56320 +/- 316 keV, quoted in PRC 109, 035806): 10 of 11, p = 0.006. The H3 interval then includes zero again (-17 to +111).
+- Every value in the region has now been checked against its original paper.
+- Using an older Tc-115 value (-56320 +/- 316 keV, quoted in PRC 109, 035806): 10 of 11, p = 0.006. The H3 interval then includes zero again (-16 to +112).
 
 Remaining weak points:
 
@@ -44,6 +43,7 @@ Remaining weak points:
 
 ## To do
 
-- Check the other 18 values, Rb-103 and Sr-103 to Sr-105 first (PRC 103, 044320), since they are in the region. Others: As-88 and As-89 (PRC 109, 035804); Ge-62, As-64, Se-66, Kr-70 (PRL 130, 192501); Sn-103 to Cs-112 (PRC 107, 014304); Ga-60 (arXiv 2111.12788).
-- Find out why the six values differ, and consider telling the authors of arXiv 2505.09914.
+- Read Radiat. Phys. Chem. 244, 113697 (2026) before claiming novelty.
+- Check the other 14 values, all outside the region: As-88 and As-89 (PRC 109, 035804); Ge-62, As-64, Se-66, Kr-70 (PRL 130, 192501); Sn-103 to Cs-112 (PRC 107, 014304); Ga-60 (arXiv 2111.12788).
+- Consider telling the authors of arXiv 2505.09914 about the offsets.
 - Citation search in INSPIRE and Google Scholar.
