@@ -20,7 +20,7 @@ print('region shifts', [(r[0], r[1], round(r[4]-r[2])) for r in reg])
 score('region without Ce-154 and Zr-106', [r for r in reg if r[:2] not in {(58,96),(40,66)}])
 checked = {(r['Z'], r['N']) for r in out if r['source'] != 'Table A1 only'}
 score('region, original values only', [r for r in reg if r[:2] in checked])
-linked = {(72,85),(74,87),(76,89),(78,91),(80,93),(73,85),(75,87),(77,89),(79,91),(71,80)}
+linked = {(71,83),(72,85),(74,87),(76,89),(78,91),(80,93),(73,85),(75,87),(77,89),(79,91),(71,80)}
 score('all, linked counted once', [r for r in rows if r[:2] not in linked])
 print('\n--- stress tests')
 score('all, without Ir-165 (not measured in its source)', [r for r in rows if r[:2] != (77, 88)])

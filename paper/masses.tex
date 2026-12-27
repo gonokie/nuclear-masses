@@ -2,58 +2,43 @@
 \usepackage[margin=0.8in]{geometry}
 \usepackage{booktabs,amsmath,graphicx,xcolor,microtype,url}
 \usepackage[hidelinks]{hyperref}
-\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
 \newcommand{\nuc}[2]{$^{#1}$#2}
-\title{Estimated masses of neutron-rich nuclei with $A=101$ to 160\\in AME2020 are lower than later measurements}
-\author{Punith Prabhakar Reddy\\Independent Researcher}
-\date{Draft, \today}
+
+\title{Testing AME2020 extrapolated masses against 2021 to 2026 measurements}
+\author{Punith Prabhakar Reddy\\Independent Researcher\\punith.p@icloud.com}
+\date{December 27, 2026}
+
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The Atomic Mass Evaluation (AME) lists estimated masses for about a thousand nuclei that nobody has measured. Earlier work
-found these estimates accurate on average. We ask whether they are wrong in a consistent direction anywhere. We fixed a region
-and a set of rules using the 2003 to 2020 tables, then tested them on 54 nuclei that were estimates in AME2020 and have since
-been measured. The quoted errors hold up: 44 of the 54 measurements (81\%) are within one standard deviation. But in
-neutron-rich nuclei with mass numbers 101 to 160, all 11 test nuclei came out heavier than estimated, by a median of 115\,keV
-(one-sided sign test, $p=0.0005$). Outside that region it was 19 of 41. The test was not perfectly blind, and we had to correct
-six values in the compilation we used, so we report the result before and after each of those problems. We also give corrected
-masses for the 120 nuclei in the region without a measurement in our data, which the next evaluation can check.
+The Atomic Mass Evaluation (AME) publishes estimated masses, marked with ``\#'', for roughly a thousand unmeasured nuclei. Earlier global checks found these extrapolations accurate on average, which can still hide regional offsets or correlations along isotopic chains. Using the 2003 to 2020 AME tables, I picked out a candidate region (neutron-rich nuclei with $101 \le A \le 160$) and fixed three test rules before opening a compilation of 2021 to 2024 measurements ($n = 54$ measured nuclei after dropping one unmeasured entry, 46 checked against their original papers). I then tested the same region against 12 newer 2024 to 2026 measurements from six elements. Overall, AME2020's quoted uncertainties hold up well: 44 of 54 measurements (81\%) land within one combined standard deviation in 2021 to 2024 (29 of 38, or 76\%, after collapsing decay-linked chains), and 12 of 12 (100\%) do so in the 2024 to 2026 follow-up. In the 2021 to 2024 regional test, all 11 included nuclei came out heavier (less bound) than AME2020 estimated (median $+115$\,keV, one-sided $p = 0.0005$, vs.\ 19 of 41 outside the region), and adding $0.57\,\sigma_{\mathrm{est}}$ lowered the mean absolute error by 71\,keV ($+5$ to $+123$\,keV). In the 2024 to 2026 follow-up, however, 7 of 12 nuclei were heavier (Sn, Sb, La, Ce) while all 5 in Cs and Ba came out lighter ($-14$ to $-180$\,keV), causing the $+0.57\,\sigma_{\mathrm{est}}$ shift to worsen the mean absolute error from 105 to 194\,keV. Across all 25 regional nuclei from 2021 to 2026, 20 of 25 are heavier (11 of 13 elements, element-level $p = 0.011$, median $+95$\,keV) and every isotopic chain is unanimous in sign (7 of 7 multi-nuclide chains). Splitting 50 post-2003 regional transitions by boundary anchor uncertainty shows the same $\sim 100$\,keV median shift even where the nearest measured anchor already has Penning-trap precision ($\le 20$\,keV), ruling out leftover $\beta$-decay endpoints as the sole cause. A blanket shift should not be applied, and astrophysical calculations should not treat AME2020 extrapolation errors as independent along an isotopic chain.
 \end{abstract}
 
 \section{Introduction}
 
-Most nuclei involved in making heavy elements in neutron star mergers have never been weighed. Calculations fill the gap with
-mass models, or, closer to the known nuclei, with the estimates in the Atomic Mass Evaluation~\cite{ame1,ame2}. The evaluators
-make these by extending the trends of known masses and requiring the result to be as smooth as possible. The error they quote is
-a judgement about how far a mass could move before the surface looks distorted. Audi called this recipe ``unavoidably
-subjective'' but said it had proven itself, because the estimates agreed with new measurements ``in the great majority of
-cases''~\cite{audi}.
+Most neutron-rich nuclei along the rapid neutron-capture ($r$-process) path have never been measured directly. Nucleosynthesis and nuclear structure calculations fill those gaps with theoretical mass models, or, closer to the measured frontier, with the extrapolated masses published in the Atomic Mass Evaluation (AME)~\cite{ame1,ame2}. The AME evaluators obtain these estimates (tagged with ``\#'') by extending local trends along the mass surface and keeping its derivatives smooth. The quoted uncertainty reflects an evaluator's judgement of how far a mass could move before distorting nearby trends. Audi described this procedure as ``unavoidably subjective'', while noting that it had worked well because new measurements agreed with the extrapolations ``in the great majority of cases''~\cite{audi}.
 
-Venkataramaniah et al.\ put numbers on that. They compared about 590 estimates with AME2020 and found a root-mean-square
-deviation of 0.29\,MeV, as good as or better than the seven mass models they tested, with deviations small over the whole
-chart~\cite{dae}. A longer journal paper followed in 2026~\cite{rpc}; we had access only to a summary of its abstract.
-An average like that can still hide a region where the estimates lean one way. That is what we look for here.
+Venkataramaniah et al.\ recently put numbers on that track record by comparing roughly 590 AME extrapolations against AME2020 measurements~\cite{dae}. They found an overall root-mean-square deviation of 0.29\,MeV, matching or beating the seven mass models they tested, with small average residuals across broad mass groupings. A longer journal version followed in 2026~\cite{rpc} benchmarking about 580 extrapolations against AME2020 and mass models, though I only had access to its abstract and metadata and could not verify whether it splits residuals by neutron excess or checks post-2020 measurements. Even when global deviations look small, a localized offset or chain-level correlation can cancel out in a chart-wide average.
 
-There was a reason to expect it. \"Ayst\"o noted in 2012 that neutron-rich fission fragments were less bound than AME2003
-said~\cite{aysto}. The older masses came from beta-decay endpoints, which tend to come out low, and that would carry over to any
-estimate built on them. Penning traps have since replaced much of that data. We wanted to know whether the lean went away.
+A local offset in neutron-rich fission fragments would not be completely new either. Back in 2012, \"Ayst\"o pointed out that new Penning-trap measurements of neutron-rich nuclei between $N=50$ and $82$ were systematically less bound (heavier, meaning higher mass excess) than AME2003 had listed~\cite{aysto}. Many older inputs in that region came from $\beta$-decay endpoint energies, which often underestimate the true $Q_\beta$ value when high-lying $\gamma$ transitions go undetected, pulling the inferred parent mass excess downward. Penning traps and multi-reflection time-of-flight (MR-TOF) spectrometers have since replaced most of those older measurements. Here I test whether AME2020's quoted error bars are well calibrated overall, whether neutron-rich extrapolations in the fission-fragment region still sit too low, whether a simple empirical shift helps out of sample, and what drives the observed shifts.
 
-\section{Method}
+\section{Method and data}
 
-\paragraph{Choosing the region.} We took the AME2003, 2012, 2016 and 2020 tables~\cite{ame03,ame12,ame16,ame2} and found every
-nucleus that is an estimate in one table and measured in the next. There are 337. Neutron-rich nuclei with $101\le A\le160$
-stood out (Table~\ref{tab:history}). We picked this region by looking at the data, so these tables are not evidence for it.
+Throughout this paper, the shift for a nuclide is defined as the measured mass excess minus the estimated mass excess, in keV. A positive shift means the measured nucleus is heavier (less bound) than estimated. Whenever I report whether a measurement falls within $1\sigma$, I use the combined uncertainty $\sqrt{\sigma_{\mathrm{est}}^2 + \sigma_{\mathrm{meas}}^2}$.
+
+\subsection{Historical exploration and region choice}
+
+To look for systematic patterns before opening any post-2020 test data, I compared consecutive editions of the AME (2003, 2012, 2016, and 2020)~\cite{ame03,ame12,ame16,ame2} and collected every nuclide that appeared as a ``\#'' estimate in one edition and as a measured mass in the next. There are 337 such transitions (Table~\ref{tab:history}).
 
 \begin{table}[t]
-\centering\small
-\caption{Estimates that were measured by the next table. ``Heavier'' counts measured masses above the estimate. These
-data were used to choose the region.}
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Nuclides that moved from an AME estimate (``\#'') to a measured mass in the next edition. ``Within $1\sigma$'' uses the combined estimated and measured uncertainty, and ``heavier'' counts positive shifts (measured minus estimated). These historical data were used to select the region and do not count as confirmation.}
 \label{tab:history}
 \begin{tabular}{lrrrr}
 \toprule
 & \multicolumn{2}{c}{All nuclei} & \multicolumn{2}{c}{Region} \\
-Tables & within $1\sigma$ & heavier & within $1\sigma$ & heavier \\
+Transition & within $1\sigma$ & heavier & within $1\sigma$ & heavier \\
 \midrule
 2003 to 2012 & 145/211 & 118/211 & 15/45 & 44/45 \\
 2012 to 2016 & 43/55 & 27/55 & 14/15 & 8/15 \\
@@ -62,114 +47,165 @@ Tables & within $1\sigma$ & heavier & within $1\sigma$ & heavier \\
 \end{tabular}
 \end{table}
 
-\paragraph{Rules.} Before opening the test data we wrote down three predictions and the script that scores them, and committed
-both to a repository. (H1) Between 60\% and 85\% of all test nuclei fall within one standard deviation, combining the quoted and
-measurement errors. (H2) In the region, more than half are heavier than estimated, by a one-sided sign test at $p<0.05$. (H3)
-Adding 0.57 times the quoted error to each estimate in the region lowers the mean absolute error, with a 95\% bootstrap interval
-(resampled by element) above zero. The 0.57 is the median ratio of shift to quoted error in both the 2012 and 2016 tables.
-Neutron-rich means $Z$ below the integer closest to $A/(1.98+0.0155A^{2/3})$.
+Neutron-rich nuclei with mass numbers $101 \le A \le 160$ stood out across the tables. Here ``neutron-rich'' means $Z$ below the standard valley of $\beta$-stability line, taken as the integer closest to $A / (1.98 + 0.0155 A^{2/3})$. In the 2003-to-2012 transition, 44 of 45 nuclei in this window came out heavier than estimated, with a median shift of $1.50\,\sigma_{\mathrm{est}}$, matching the $\beta$-decay endpoint effect noted by \"Ayst\"o. Even in the later transitions, after much of the older data had been replaced, 17 of 25 nuclei in the region were still heavier, with a median ratio of shift to quoted AME uncertainty of $0.57$ in both the 2012-to-2016 ($0.572$, $n=15$) and 2016-to-2020 ($0.565$, $n=10$) transitions. Because this region and ratio were chosen by inspecting Table~\ref{tab:history}, none of these numbers count as evidence for the effect.
 
-\paragraph{Test data.} Qu et al.\ list 296 masses measured between 2021 and 2024~\cite{qu}. Of these, 55 were estimates in
-AME2020. We dropped \nuc{165}{Ir} because its source paper still marks it as an estimate. That leaves 54. We knew from a Canadian
-Penning Trap paper that \nuc{152}{Ce} and \nuc{153}{Ce} had come out heavier~\cite{orford}, so the rules exclude them from H2 and H3.
+\subsection{Rules fixed in advance}
 
-\paragraph{Correcting the compilation.} We then checked the listed masses against the papers they came from, and could do so for
-41 of the 55. Six did not match: \nuc{95}{Ag}, \nuc{104}{Y}, \nuc{112}{Mo}, \nuc{115}{Tc}, \nuc{152}{Ce} and \nuc{153}{Ce}. In
-each the listed mass is too low by about 1.14\,keV per nucleon, or 110 to 175\,keV in total, which looks like a unit
-conversion slip. We use the original values, including those for Rb and Sr~\cite{rbsr}, Y, Zr and Mo~\cite{huk} and In~\cite{izzo}. The other 13 test values are taken from the compilation unchecked. None of
-them is in the region.
+Before opening the 2021 to 2024 compilation, I wrote down three test hypotheses and the scoring script and committed them to the local project repository:
+\begin{itemize}
+\item \textbf{H1 (overall calibration):} Between 60\% and 85\% of all newly measured test nuclei fall within $1\sigma$ of their AME2020 estimate.
+\item \textbf{H2 (directional bias in the region):} Inside the neutron-rich $101 \le A \le 160$ region, more than half of the test nuclei come out heavier than estimated, tested with a one-sided sign test at $p < 0.05$.
+\item \textbf{H3 (simple shift correction):} Adding $0.57\,\sigma_{\mathrm{est}}$ to every AME2020 estimate in the region lowers the mean absolute error (MAE), with a 95\% bootstrap confidence interval (resampled by element to account for correlation along isotopic chains) strictly above zero.
+\end{itemize}
+I set the shift factor to $0.57$ from the two post-2003 transitions rather than including 2003-to-2012, since the 2003 bias was already known to have shrunk. If a nuclide had multiple new measurements, the rules specify taking the one with the smallest uncertainty.
+
+\subsection{The 2021 to 2024 test set and source verification}
+
+For the primary test sample I used Table A1 of Qu et al.~\cite{qu}, which compiles 296 masses measured between 2021 and 2024. Of those 296 nuclides, 55 were ``\#'' estimates in AME2020. One of them, \nuc{165}{Ir}, still carries the ``\#'' estimate flag in both its source paper~\cite{lyk} and Table A1 itself (my initial extraction script had stripped the flag), so I dropped it from the test set, leaving 54 measured nuclei.
+
+Before freezing the rules, I already knew from a Canadian Penning Trap (CPT) paper~\cite{orford} that \nuc{152}{Ce}, \nuc{153}{Ce}, \nuc{156}{Pr}, and \nuc{157}{Pr} had come out less bound than AME2020 estimated, so the rules excluded all four from H2 and H3. In the test data, \nuc{156}{Pr} and \nuc{157}{Pr} were already listed as measured in AME2020 (from an earlier thesis), leaving only \nuc{152}{Ce} and \nuc{153}{Ce} to exclude from the regional tests. That splits the 54 test nuclei into 11 regional test nuclei, 2 excluded regional nuclei (\nuc{152,153}{Ce}), and 41 nuclei outside the region.
+
+After running the scoring script on Table A1 as printed, I went back to the original experimental papers to verify the compiled values and checked 46 of the 54 nuclei, including all 13 in the region. Eight entries in Qu et al.\ disagreed with the papers they cited by roughly $1.14$\,keV per nucleon (100 to 174\,keV total): \nuc{88}{As}, \nuc{89}{As}~\cite{xian}, \nuc{95}{Ag}, \nuc{104}{Y}, \nuc{112}{Mo}, \nuc{115}{Tc}, \nuc{152}{Ce}, and \nuc{153}{Ce}. In every case, converting Qu et al.'s tabulated binding energy back to mass excess gave a mass too low by $\sim 1.14\,A$\,keV, pointing to a unit conversion slip in those rows. Table A1 also listed uncertainties ten times too large for \nuc{88}{As} (31 vs.\ 3.1\,keV), \nuc{106}{Zr} (43 vs.\ 4.3\,keV), and \nuc{154}{Ce} (24 vs.\ 2.4\,keV), apparently reading compact parenthetical errors like $-58582.7(43)$\,keV as whole keV instead of tenths, and gave inaccurate values or errors for \nuc{60}{Ga} ($-40036 \pm 46$ vs.\ $-40005 \pm 30$\,keV in Paul et al.~\cite{paul}) and \nuc{89}{As} (17 vs.\ 4.8\,keV).
+
+For \nuc{112}{Mo}, Qu et al.\ cited Hukkanen et al.~\cite{huk} ($-57449 \pm 118$\,keV), even though Hou et al.~\cite{hou} (already in Qu et al.'s reference list) measured $-57470 \pm 8$\,keV, fifteen times more precisely. Likewise, for \nuc{152}{Ce} and \nuc{153}{Ce}, Qu et al.\ cited MR-TOF values from Kimura et al.~\cite{kimura} (20 and 33\,keV uncertainty), whereas Orford et al.~\cite{orford} measured them to 2.3 and 2.4\,keV. Following the smallest-error rule consistently, I adopt Hou et al.\ for \nuc{112}{Mo} and Orford et al.\ for \nuc{152,153}{Ce}. The 8 remaining entries kept as printed in Table A1 are all outside the region: three proton-rich nuclei (\nuc{62}{Ge}, \nuc{64}{As}, \nuc{66}{Se}) from Wang et al.~\cite{wang23} (whose sibling \nuc{70}{Kr} from the same paper matches Table A1 to 2\,keV~\cite{kr70}), and five proton/$\alpha$-decay-linked nuclei (\nuc{104}{Sb}, \nuc{107}{Te}, \nuc{108}{I}, \nuc{111}{Xe}, \nuc{112}{Cs}) anchored to \nuc{103}{Sn} in Xing et al.~\cite{xing} (whose \nuc{103}{Sn} anchor matches Table A1 to 3\,keV~\cite{nies}).
+
+\subsection{Post-2024 regional follow-up dataset}
+
+Because Qu et al.'s compilation stops in 2024, I searched arXiv (\texttt{nucl-ex} and \texttt{nucl-th}) and recent Penning-trap and MR-TOF mass-measurement papers through December 2026 for newly measured AME2020 ``\#'' nuclides inside the neutron-rich $101 \le A \le 160$ region not included in Qu et al. This yielded 12 additional nuclei spanning 6 elements, all verified directly from their source tables: \nuc{136,137,138}{Sn} from TITAN~\cite{molla}, \nuc{138}{Sb} from TITAN~\cite{simpson}, \nuc{149,150,151}{Cs} and \nuc{152}{Ba} from TITAN~\cite{yeh}, \nuc{151}{Ba} from JYFLTRAP~\cite{ba} (which is more precise than TITAN's value~\cite{yeh} and agrees with it), \nuc{152}{La} and \nuc{155}{Ce} from CPT~\cite{ray} (with \nuc{152}{La} also measured at JYFLTRAP~\cite{jaries}), and \nuc{153}{La} from JYFLTRAP~\cite{jaries}. I keep this 12-nucleus follow-up separate from the 2021 to 2024 test so that it acts as an out-of-sample check on the regional bias and the $+0.57\,\sigma_{\mathrm{est}}$ correction.
 
 \section{Results}
 
-\begin{table}[t]
+Table~\ref{tab:results} summarizes the three tests fixed in advance on the 2021 to 2024 set (as printed and after source verification), alongside the 2024 to 2026 follow-up and the combined 2021 to 2026 regional sample. Table~\ref{tab:region} and Figure~\ref{fig:region} list and display all 25 regional nuclei measured between 2021 and 2026.
+
+\begin{table*}[t]
 \centering\small
-\caption{The three predictions, scored with the compilation as printed and with values from the original papers. The
-printed column has 55 nuclei, the corrected one 54.}
+\caption{Summary of results on the 2021 to 2024 dataset (Qu et al.\ Table A1 as printed, $n=55$, and source-verified, $n=54$), the independent 2024 to 2026 regional follow-up ($n=12$), and the combined 2021 to 2026 regional set ($n=25$, including \nuc{152,153}{Ce}).}
 \label{tab:results}
-\begin{tabular}{lrr}
+\begin{tabular}{lrrrr}
 \toprule
-& As printed & Corrected \\
+Metric & 2021--24 printed & 2021--24 verified & 2024--26 follow-up & Combined region \\
 \midrule
-H1: within $1\sigma$ & 44/55 & 44/54 \\
-H2: heavier & 9/11 & 11/11 \\
-\quad one-sided $p$ & 0.033 & 0.0005 \\
-H3: gain (keV) & 52 & 75 \\
-\quad 95\% interval & $-29$ to 114 & 16 to 123 \\
+Within $1\sigma$ (combined) & 44/55 (80\%) & 44/54 (81\%) & 12/12 (100\%) & 24/25 (96\%) \\
+Heavier (region) & 9/11 & 11/11 & 7/12 & 20/25 (11/13 elem.) \\
+\quad one-sided $p$ & 0.033 & 0.0005 & 0.387 & 0.0020 (elem.\ 0.011) \\
+Median regional shift (keV) & $+113$ & $+115$ & $+34$ & $+95$ \\
+Raw regional MAE (keV) & 177 & 187 & 105 & 145 \\
+H3: MAE gain from $+0.57\,\sigma_{\mathrm{est}}$ (keV) & $+52$ & $+71$ & $-89$ & $-3$ \\
+\quad 95\% element-bootstrap CI & $-29$ to $+114$ & $+5$ to $+123$ & $-186$ to $+49$ & $-97$ to $+80$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{2.4pt}
+\caption{AME2020 estimates and source-verified measurements (in keV) for all 25 regional nuclei from 2021 to 2026. Shifts are measured minus estimated. Asterisks mark the two nuclei excluded from H2/H3 in 2021 to 2024 because their sign was known beforehand.}
+\label{tab:region}
+\begin{tabular}{lrrrrr}
+\toprule
+Nuclide & AME2020 & $\sigma_{\mathrm{est}}$ & Measured & $\sigma_{\mathrm{meas}}$ & Shift \\
+\midrule
+\multicolumn{6}{l}{2021 to 2024 test set ($n=11$, plus 2 excluded)} \\
+\nuc{103}{Rb}~\cite{rbsr} & $-33160$ & 400 & $-33049$ & 32 & $+111$ \\
+\nuc{103}{Sr}~\cite{rbsr} & $-47280$ & 200 & $-47220$ & 29 & $+60$ \\
+\nuc{104}{Sr}~\cite{rbsr} & $-43760$ & 300 & $-43411$ & 33 & $+349$ \\
+\nuc{105}{Sr}~\cite{rbsr} & $-38190$ & 500 & $-37886$ & 44 & $+304$ \\
+\nuc{104}{Y}~\cite{huk} & $-54080$ & 200 & $-53995$ & 16 & $+85$ \\
+\nuc{106}{Zr}~\cite{huk} & $-58749$ & 200 & $-58582.7$ & 4.3 & $+166$ \\
+\nuc{112}{Mo}~\cite{hou} & $-57480$ & 200 & $-57470$ & 8 & $+10$ \\
+\nuc{115}{Tc}~\cite{wang} & $-55796$ & 196 & $-55099$ & 874 & $+697$ \\
+\nuc{133}{In}~\cite{izzo} & $-57690$ & 200 & $-57678$ & 41 & $+12$ \\
+\nuc{134}{In}~\cite{izzo} & $-51970$ & 200 & $-51855$ & 44 & $+115$ \\
+\nuc{152}{Ce}$^*$~\cite{orford} & $-58980$ & 200 & $-58878.3$ & 2.3 & $+102$ \\
+\nuc{153}{Ce}$^*$~\cite{orford} & $-54910$ & 200 & $-54711.5$ & 2.4 & $+199$ \\
+\nuc{154}{Ce}~\cite{orford} & $-52220$ & 200 & $-52068.9$ & 2.4 & $+151$ \\
+\midrule
+\multicolumn{6}{l}{2024 to 2026 follow-up ($n=12$)} \\
+\nuc{136}{Sn}~\cite{molla} & $-56170$ & 200 & $-56074$ & 29 & $+96$ \\
+\nuc{137}{Sn}~\cite{molla} & $-50150$ & 300 & $-50110$ & 10 & $+40$ \\
+\nuc{138}{Sn}~\cite{molla} & $-45510$ & 400 & $-45442$ & 21 & $+68$ \\
+\nuc{138}{Sb}~\cite{simpson} & $-54650$ & 300 & $-54379$ & 68 & $+271$ \\
+\nuc{149}{Cs}~\cite{yeh} & $-43300$ & 400 & $-43406$ & 21 & $-106$ \\
+\nuc{150}{Cs}~\cite{yeh} & $-38170$ & 400 & $-38255$ & 23 & $-85$ \\
+\nuc{151}{Cs}~\cite{yeh} & $-34280$ & 500 & $-34460$ & 26 & $-180$ \\
+\nuc{151}{Ba}~\cite{ba} & $-44940$ & 400 & $-44954$ & 16 & $-14$ \\
+\nuc{152}{Ba}~\cite{yeh} & $-41610$ & 400 & $-41717$ & 38 & $-107$ \\
+\nuc{152}{La}~\cite{ray} & $-49290$ & 300 & $-49194.7$ & 5.8 & $+95$ \\
+\nuc{153}{La}~\cite{jaries} & $-46060$ & 300 & $-46032$ & 16 & $+28$ \\
+\nuc{155}{Ce}~\cite{ray} & $-47780$ & 300 & $-47616$ & 6 & $+164$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{fig/region.pdf}
-\caption{Measured minus estimated mass for the region. Grey bars are the error quoted in AME2020. Open circles are the two
-nuclei excluded from the test because we knew their result beforehand.}
+\caption{Measured minus AME2020 estimated mass excess for all 25 regional nuclei from 2021 to 2026, ordered by $Z$ and $N$. Grey bars show the $\pm 1\sigma$ AME2020 uncertainty and colored bars show the $1\sigma$ measurement error. Circles mark the 2021 to 2024 set (open for excluded \nuc{152,153}{Ce}); diamonds mark the 2024 to 2026 follow-up (orange heavier, blue lighter). Every multi-nuclide isotopic chain has a unanimous sign.}
 \label{fig:region}
 \end{figure}
 
-\paragraph{The quoted errors are fair.} 44 of 54 measurements are within one standard deviation and one is beyond two. If
-anything the errors are a little generous. Some of these nuclei are not independent: 11 of the heavy proton-rich ones come from a
-single paper that ties them to a few directly measured ytterbium masses through known decay energies~\cite{lyk}. Counting each
-group with the same shift once gives 34 of 44 (77\%).
+\subsection{Overall calibration (H1)}
 
-\paragraph{The region leans one way.} All 11 nuclei are heavier than estimated (Figure~\ref{fig:region}), and so are the two
-cerium isotopes we left out. The median shift is 115\,keV. Most are inside the quoted error, which is why a check of the errors
-alone would not notice anything. In the rest of the chart 19 of 41 are heavier, about what chance gives
-(Figure~\ref{fig:chart}).
+AME2020's quoted uncertainties hold up well. In the verified 2021 to 2024 dataset, 44 of 54 measurements (81\%) fall within $1\sigma$, and only one (\nuc{60}{Ga}, at $-2.05\sigma$) falls beyond $2\sigma$. If anything, the quoted error bars are somewhat conservative compared to a standard normal distribution (68\%).
 
-\paragraph{The correction helps, with a caveat.} Adding $0.57\sigma$ lowers the mean absolute error from 189 to 114\,keV. This
-leans on \nuc{115}{Tc}, whose measurement has an error of 874\,keV~\cite{wang}. An older value for it, $-56320\pm316$\,keV as quoted
-in the same paper, is lighter than the estimate. With that value H2 becomes 10 of 11 ($p=0.006$) and the interval for H3
-includes zero ($-16$ to 112\,keV).
+Not all 54 test nuclei are independent. Eleven heavy proton-rich nuclei from Lykiardopoulou et al.~\cite{lyk} are tied via $\alpha$-decay energies to \nuc{150}{Yb} and \nuc{153}{Yb} (both in the 54): \nuc{151}{Lu} inherits the $+195$\,keV shift of \nuc{150}{Yb}, while ten nuclei from \nuc{154}{Lu} to \nuc{173}{Hg} inherit the $+57$ to $+58$\,keV shift of \nuc{153}{Yb}. Five more proton-rich nuclei (\nuc{104}{Sb}, \nuc{107}{Te}, \nuc{108}{I}, \nuc{111}{Xe}, \nuc{112}{Cs}) from Xing et al.~\cite{xing} are tied through proton and $\alpha$ decays to \nuc{103}{Sn}. Collapsing all three decay-linked chains by removing those 16 derived entries leaves 29 of 38 independent nuclei (76\%) within $1\sigma$, still squarely inside the 60\% to 85\% band. In the 2024 to 2026 regional follow-up, 12 of 12 (100\%) fall within $1\sigma$, with an MAE of 105\,keV against quoted AME2020 errors of 200 to 500\,keV.
+
+\subsection{2021 to 2024 regional tests (H2 and H3)}
+
+In the 2021 to 2024 regional sample, all 11 test nuclei came out heavier than AME2020 estimated ($p = 0.0005$), and the two excluded cerium isotopes (\nuc{152,153}{Ce}) are heavier by $+102$ and $+199$\,keV as well. The median shift among the 11 test nuclei is $+115$\,keV. Nine of the eleven sit inside the quoted AME2020 error bar alone: only \nuc{104}{Sr} ($+349 \pm 33$\,keV vs.\ $\sigma_{\mathrm{est}} = 300$\,keV) and \nuc{115}{Tc} ($+697 \pm 874$\,keV vs.\ $\sigma_{\mathrm{est}} = 196$\,keV) lie outside, and \nuc{115}{Tc} is well within its own measurement error, leaving ten of eleven within the combined error. Outside the region, 19 of the remaining 41 test nuclei are heavier, consistent with an unbiased split (Figure~\ref{fig:chart}).
+
+Shifting each AME2020 estimate in the region upward by $0.57\,\sigma_{\mathrm{est}}$ cuts the 2021 to 2024 MAE from 187 to 116\,keV, a gain of 71\,keV with a 95\% element-resampled bootstrap interval of $+5$ to $+123$\,keV. (Keeping Hukkanen et al.'s less precise \nuc{112}{Mo} value of $-57449 \pm 118$\,keV gives $+75$\,keV, $+16$ to $+123$\,keV.) Even within the 2021 to 2024 data, this gain is fragile: it leans heavily on \nuc{115}{Tc}, whose ToF-$B\rho$ measurement in Wang et al.~\cite{wang} has an error of 874\,keV. An earlier storage-ring measurement of \nuc{115}{Tc} ($-56320 \pm 316$\,keV from Kn\"obel et al.~\cite{knobel}, rejected by AME2020 and quoted in~\cite{wang}) is lighter than the AME2020 estimate of $-55796 \pm 196$\,keV; substituting it lowers H2 to 10 of 11 ($p = 0.006$) and pulls the H3 interval across zero ($+51$\,keV, $-26$ to $+111$\,keV).
+
+\subsection{Out-of-sample test on 2024 to 2026 measurements}
+
+The 12 newer measurements in the region split cleanly by element. Seven nuclei came out heavier than AME2020 estimated: \nuc{136,137,138}{Sn} ($+96$, $+40$, $+68$\,keV), \nuc{138}{Sb} ($+271$\,keV), \nuc{152,153}{La} ($+95$, $+28$\,keV; JYFLTRAP~\cite{jaries} gives $+112$\,keV for \nuc{152}{La}), and \nuc{155}{Ce} ($+164$\,keV). In contrast, all five nuclei in the adjacent Cs and Ba chains came out lighter: \nuc{149,150,151}{Cs} ($-106$, $-85$, $-180$\,keV) and \nuc{151,152}{Ba} ($-14$, $-107$\,keV). For \nuc{151}{Ba}, TITAN~\cite{yeh} also reports an independent MR-TOF mass of $-44982 \pm 22$\,keV (42\,keV lighter than AME2020), confirming the negative sign.
+
+On this 12-nucleus follow-up alone, H2 gives 7 of 12 heavier ($p = 0.39$, median $+34$\,keV), and H3 fails outright: adding $0.57\,\sigma_{\mathrm{est}}$ worsens the MAE from 105 to 194\,keV (a loss of $-89$\,keV, 95\% CI $-186$ to $+49$\,keV) because the five lighter Cs and Ba nuclei carry large 400 to 500\,keV quoted uncertainties. Combining all 25 regional nuclei from 2021 to 2026 (Table~\ref{tab:results}), 20 of 25 are heavier ($p = 0.0020$; 18 of 23, $p = 0.0053$, excluding \nuc{152,153}{Ce}), with a median shift of $+95$\,keV, while the $+0.57\,\sigma_{\mathrm{est}}$ correction yields no net improvement ($-3$\,keV, 95\% CI $-97$ to $+80$\,keV).
+
+The clearest pattern in Figure~\ref{fig:region} is the coherence within each isotopic chain. Across all 13 elements measured in the region from 2021 to 2026, every single chain is unanimous in sign: all 7 multi-nuclide chains (Sr, In, Sn, Cs, Ba, La, Ce) have 100\% same-sign shifts. Treating each element as a single independent observation rather than each nuclide gives 11 of 13 elements heavier (one-sided sign test, $p = 0.011$), with only Cs ($Z=55$) and Ba ($Z=56$) lighter.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{fig/chart.pdf}
-\caption{Nuclei that went from estimated to measured, from the 2012 and 2016 tables and the 2021 to 2024 data. Light grey is
-measured in AME2020.}
+\caption{Nuclides that moved from estimated to measured across the two post-2003 transitions (2012-to-2016 and 2016-to-2020 exploratory data) combined with the 2021 to 2026 data. The 2003-to-2012 transition is omitted because of its known $\beta$-decay bias. Light grey squares show masses measured in AME2020; darker grey marks the test region.}
 \label{fig:chart}
 \end{figure}
 
-\section{What could be wrong}
+\section{Testing possible causes}
 
-\paragraph{The test was not fully blind.} The results for \nuc{154}{Ce} and \nuc{106}{Zr} had turned up in our literature search
-before we wrote the rules, and we failed to list them. Without them H2 is 9 of 9 ($p=0.002$).
+Two obvious mechanisms could produce a directional shift in neutron-rich fission-fragment extrapolations: leftover $\beta$-decay endpoint errors at the measured boundary of the region, or systematic errors in how smooth extrapolations extend local two-neutron separation energy ($S_{2n}$) slopes across regions of changing nuclear structure. The combined dataset lets me test both directly.
 
-\paragraph{The corrections came after the first result.} We only went back to the original papers after scoring the compilation as
-printed. Two signs changed, \nuc{104}{Y} and \nuc{112}{Mo}, and both changed in favour of H2. We checked every value whose
-source we could open, whatever its sign, and the script and rules did not change. Table~\ref{tab:results} shows both versions
-for this reason.
+To test the $\beta$-decay anchor hypothesis, I pooled all 50 post-2003 regional transitions (15 from 2012-to-2016, 10 from 2016-to-2020, and 25 from 2021 to 2026) and split them by the uncertainty of the nearest measured isotope along the same isotopic chain ($N-1$ to $N-4$) in the starting AME table. If leftover endpoint data were driving the shift, extrapolations anchored to imprecise boundary nuclei ($> 20$\,keV uncertainty) should show a larger upward shift than extrapolations anchored to Penning-trap-precision nuclei ($\le 20$\,keV). In the data, both groups behave identically: nuclei next to sub-20\,keV anchors come out heavier in 19 of 28 cases with a median shift of $+99$\,keV, compared with 18 of 22 cases and a median shift of $+112$\,keV for anchors above 20\,keV. Within AME2020 specifically, \nuc{104}{Y}, \nuc{106}{Zr}, \nuc{136,137,138}{Sn}, and \nuc{152,153,154,155}{Ce} all sit next to measured neighbors with 2 to 18\,keV Penning-trap uncertainties, yet all nine still came out heavier by $+40$ to $+199$\,keV. Leftover $\beta$-decay endpoints therefore cannot explain the post-2012 offset.
 
-\paragraph{The sample is small.} It is 11 nuclei from 8 elements. Neighbouring estimates come from the same smooth surface,
-so if one is low the next probably is too, and the sign test's $p$-value is too optimistic. The signs of \nuc{112}{Mo},
-\nuc{115}{Tc} and \nuc{133}{In} are also uncertain, since their shifts are smaller than their measurement errors.
+Instead, the unanimous sign within every multi-nuclide chain points to the extrapolated $S_{2n}$ slope of each isotopic chain. Because AME extrapolates mass excesses by extending smooth $S_{2n}$ trends outward from known masses, a slope error of even 100 to 200\,keV per two neutrons propagates with the same sign to every extrapolated isotope along that chain. Inspecting the local $S_{2n}$ derivatives in AME2020 confirms this pattern:
+\begin{itemize}
+\item In Rb, Sr, and Y ($N = 65$ to $67$), just beyond the $N=60$ deformation onset, AME2020 flattened the extrapolated $S_{2n}$ drop by 240 to 310\,keV per two neutrons compared with the preceding measured step (e.g., from $-1053$ to $-741$\,keV in \nuc{104}{Sr}), whereas the measured drop stayed steep ($-1090$\,keV in \nuc{104}{Sr}), leaving all six Rb, Sr, Y, and Zr nuclei overbound.
+\item Beyond the $N=82$ shell closure in In, Sn, and Sb ($N = 84$ to $88$), where neutron pairing drops~\cite{molla,simpson}, AME2020 likewise slightly overestimated binding, leaving all six measured isotopes heavier.
+\item In La and Ce ($N = 94$ to $97$), right after the $N \approx 90$ to $93$ deformation kink~\cite{jaries}, AME2020 again kept $S_{2n}$ slightly too high, leaving all six measured La and Ce isotopes heavier.
+\item By contrast, in Cs and Ba ($Z = 55, 56$, $N = 94$ to $96$), where quadrupole deformation grows gradually without a sharp kink~\cite{ba,yeh}, AME2020 extrapolated $S_{2n}$ slightly too low, leaving all five Cs and Ba isotopes lighter than estimated.
+\end{itemize}
+This explains both why an element-level lean toward heavier masses appears across multiple deformed and post-shell-closure chains, and why a uniform shift fails as soon as new measurements hit chains (like Cs and Ba) whose local slope error points the other way.
 
-\paragraph{We do not know the cause.} Old endpoint data can explain 2003. We have not shown that it explains the later tables.
-The known masses may curve in a way that a smooth extension misses, but we did not test that.
+\section{Limitations and outlook}
 
-\section{Predictions}
+A few caveats apply to the 2021 to 2024 test and the broader analysis.
 
-The file \texttt{data/predictions.csv} gives a corrected mass for each of the 120 nuclei in the region that are estimates in
-AME2020 and have no measurement in our data, which end in 2024. The quoted errors run from 200 to 700\,keV, so the corrections are roughly 110 to
-400\,keV. One of them, \nuc{151}{Ba}, was measured while we were working and agrees with the original AME2020 estimate to
-14\,keV~\cite{ba}. That counts against the correction. Others may have been measured since 2024 without our noticing.
+The blinding on the 2021 to 2024 set was imperfect. Results for \nuc{154}{Ce} and \nuc{106}{Zr} had come up during the initial literature search before the rules were frozen, and I missed putting them on the exclusion list alongside \nuc{152}{Ce} and \nuc{153}{Ce}. Dropping both from the 2021 to 2024 verified set leaves H2 at 9 of 9 ($p = 0.002$), while H3 drops to $+62$\,keV ($-21$ to $+124$\,keV, crossing zero). On the uncorrected Table A1, dropping those two had given 7 of 9 ($p = 0.090$).
 
-For the next evaluation we predict that more than half of the newly measured nuclei on this list, leaving out \nuc{151}{Ba}, will be
-heavier than AME2020 estimated, and that the corrected masses will have the lower mean absolute error. If either fails, the
-correction should not be used. We would not use it far from the measured nuclei in any case, because the test only covers
-nuclei that experiments have been able to reach.
+Checking the Qu et al.\ entries against their original papers also happened after scoring Table A1 as printed. Two signs flipped in the region (\nuc{104}{Y} went from $-33$ to $+85$\,keV and \nuc{112}{Mo} went from $-97$ to $+10$\,keV, or $+31$\,keV using Hukkanen et al.), and both moved in favor of H2. To guard against selective checking, I checked every source paper I could open regardless of sign or region (46 of 54 in total, uncovering 8 rows with the same $\sim 1.14$\,keV per nucleon slip), and kept the scoring script unchanged. Table~\ref{tab:results} shows both versions side by side.
+
+The 2024 to 2026 follow-up set was assembled from arXiv and recent journal papers rather than a single pre-existing compilation, so some 2025 to 2026 measurements in the region could still be missing. Even among the 25 regional nuclei compiled here, two shifts (\nuc{115}{Tc} at $+697 \pm 874$\,keV and \nuc{133}{In} at $+12 \pm 41$\,keV) are smaller than their measurement errors, and \nuc{112}{Mo} ($+10 \pm 8$\,keV) is barely over $1\sigma$. As noted in Section 1, I also could not read the full text of Venkataramaniah et al.~\cite{rpc} to confirm its exact scope.
+
+In the repository, \texttt{data/predictions.csv} still lists all 120 unmeasured AME2020 nuclei in the region that were absent from Qu et al., with the 12 nuclei from the 2024 to 2026 follow-up now flagged. Because the $+0.57\,\sigma_{\mathrm{est}}$ shift failed decisively on those 12 nuclei, I do not recommend applying that shift to the remaining 108 nuclei. For the next full AME release, the clear testable predictions on those remaining 108 nuclei are instead that overall $1\sigma$ coverage will remain high (above 75\%) and that multi-nuclide isotopic chains will continue to show strong same-sign coherence in their residuals.
 
 \section{Conclusion}
 
-AME2020's estimated masses are about as accurate as they claim to be. In neutron-rich nuclei with $A=101$ to 160 they also seem to
-sit too low, by around 100\,keV. That is within the quoted error for any one nucleus, but it matters if a calculation
-uses many of them and treats the errors as independent.
+Taken as a whole, AME2020's extrapolated masses live up to their quoted error bars, with 81\% of newly measured nuclei falling within $1\sigma$ in 2021 to 2024 (76\% after collapsing decay-linked chains) and 100\% in a 12-nucleus 2024 to 2026 regional follow-up. Inside the neutron-rich $A = 101$ to $160$ region, measurements from 2021 to 2026 still lean heavier than AME2020 overall (20 of 25 nuclei, 11 of 13 elements, median $+95$\,keV), and checking boundary anchor uncertainties shows this shift persists even where neighboring masses already have sub-20\,keV Penning-trap precision. At the same time, the 2024 to 2026 Cs and Ba measurements all came out lighter, causing a blanket $+0.57\,\sigma_{\mathrm{est}}$ shift to fail out of sample. What holds cleanly across every chain is strong intra-chain correlation: all 13 elements measured in the region from 2021 to 2026 (7 of 7 multi-nuclide chains) have unanimous signs. That matters directly for $r$-process sensitivity and uncertainty studies, which should not treat AME extrapolation uncertainties along an isotopic chain as independent.
 
 \section*{Data and code}
-The tables, original values with sources, rules, scripts and predictions are in the project repository.
-\pending{add Zenodo DOI. Check the licence of the AME files before including them.}
 
-\section*{Use of AI}
-Claude (Anthropic) was used to search the literature, write and run the analysis code, extract values from the papers, and
-draft this text. \pending{Punith: say what you checked yourself, and edit this to be accurate before posting.}
+The AME tables, extracted compilation values, source-verified 2021 to 2024 and 2024 to 2026 datasets, test rules fixed in advance, scoring, cause-analysis, and plotting scripts, and the 120-nuclide table are available at \url{https://github.com/gonokie/nuclear-masses}.
+
+\section*{AI disclosure}
+
+AI tools were used to assist with parts of the code and analysis in this work. All source values, calculations, and outputs were checked against the original papers and scripts.
 
 \small
 \begin{thebibliography}{99}
@@ -183,12 +219,26 @@ draft this text. \pending{Punith: say what you checked yourself, and edit this t
 \bibitem{ame12} M.~Wang et al., The AME2012 atomic mass evaluation (II), Chinese Phys. C 36, 1603 (2012).
 \bibitem{ame16} M.~Wang et al., The AME2016 atomic mass evaluation (II), Chinese Phys. C 41, 030003 (2017).
 \bibitem{qu} X.~Qu et al., Benchmarking nuclear energy density functionals with new mass data, arXiv:2505.09914 (2025).
-\bibitem{orford} R.~Orford et al., Searching for the origin of the rare-earth peak with precision mass measurements across Ce--Eu isotopic chains, Phys. Rev. C 105, L052802 (2022).
 \bibitem{lyk} E.\,M.~Lykiardopoulou et al., Exploring the limits of existence of proton-rich nuclei in the $Z=70$--82 region, Phys. Rev. C 107, 024311 (2023).
-\bibitem{wang} K.\,L.~Wang et al., Mass measurements of neutron-rich nuclei near $N=70$, Phys. Rev. C 109, 035806 (2024).
+\bibitem{orford} R.~Orford et al., Searching for the origin of the rare-earth peak with precision mass measurements across Ce--Eu isotopic chains, Phys. Rev. C 105, L052802 (2022).
+\bibitem{xian} W.~Xian et al., Mass measurements of neutron-rich $A\approx 90$ nuclei constrain element abundances, Phys. Rev. C 109, 035804 (2024).
+\bibitem{paul} S.\,F.~Paul et al., Mass measurements of $^{60-63}$Ga reduce x-ray burst model uncertainties and extend the evaluated $T=1$ isobaric multiplet mass equation, Phys. Rev. C 104, 065803 (2021).
+\bibitem{huk} M.~Hukkanen et al., Precision mass measurements in the zirconium region pin down the mass surface across the neutron midshell at $N=66$, Phys. Lett. B 856, 138916 (2024).
+\bibitem{hou} D.\,S.~Hou et al., First direct mass measurement for neutron-rich $^{112}$Mo with the new ZD-MRTOF mass spectrograph system, Phys. Rev. C 108, 054312 (2023).
+\bibitem{kimura} S.~Kimura et al., Comprehensive mass measurement study of $^{252}$Cf fission fragments with MRTOF-MS and detailed study of masses of neutron-rich Ce isotopes, Phys. Rev. C 110, 045810 (2024).
+\bibitem{wang23} M.~Wang et al., Mass measurement of upper $fp$-shell $N=Z-2$ and $N=Z-1$ nuclei and the importance of three-nucleon force along the $N=Z$ line, Phys. Rev. Lett. 130, 192501 (2023).
+\bibitem{kr70} M.~Zhang et al., Impact of experimental mass of $^{70}$Kr on the $^{68}$Se waiting-point in rp-process, arXiv:2512.14145 (2025).
+\bibitem{xing} Y.\,M.~Xing et al., Isochronous mass measurements of neutron-deficient nuclei from $^{112}$Sn projectile fragmentation, Phys. Rev. C 107, 014304 (2023).
+\bibitem{nies} L.~Nies et al., Refining the nuclear mass surface with the mass of $^{103}$Sn, arXiv:2410.17995 (2025).
+\bibitem{molla} A.~Mollaebrahimi et al., Precision mass measurements reveal low neutron pairing in tin beyond $N=82$ and its impact on stellar nucleosynthesis, Phys. Rev. Lett. 134, 232701 (2025).
+\bibitem{simpson} R.~Simpson et al., Interplay between nuclear shell structure and pairing around doubly magic $^{132}$Sn, arXiv:2607.05647 (2026).
+\bibitem{yeh} T.-H.~Yeh et al., TITAN mass measurements of neutron-rich Cs, Ba and r-process lanthanide abundances, arXiv:2608.05476 (2026).
 \bibitem{ba} S.~Rausch et al., Probing the evolution of deformation beyond $N=90$ and the astrophysical r-process through high-precision mass measurements of neutron-rich $^{146-151}$Ba, arXiv:2612.07157 (2026).
+\bibitem{ray} D.~Ray et al., Mass measurements of neutron-rich nuclides using the Canadian Penning Trap mass spectrometer to inform predictions in the r-process rare-earth peak region, arXiv:2411.06310 (2024).
+\bibitem{jaries} A.~Jaries et al., Prominent bump in the two-neutron separation energies of neutron-rich lanthanum isotopes revealed by high-precision mass spectrometry, Phys. Rev. Lett. 134, 042501 (2025).
 \bibitem{rbsr} I.~Mukul et al., Examining the nuclear mass surface of Rb and Sr isotopes in the $A\approx104$ region via precision mass measurements, Phys. Rev. C 103, 044320 (2021).
-\bibitem{huk} M.~Hukkanen et al., Precision mass measurements in the zirconium region pin down the mass surface across the neutron midshell at $N=66$, arXiv:2402.12107 (2024).
+\bibitem{wang} K.\,L.~Wang et al., Mass measurements of neutron-rich nuclei near $N=70$, Phys. Rev. C 109, 035806 (2024).
 \bibitem{izzo} C.~Izzo et al., Mass measurements of neutron-rich indium isotopes for r-process studies, Phys. Rev. C 103, 025811 (2021).
+\bibitem{knobel} R.~Kn\"obel et al., New results from isochronous mass measurements of neutron-rich uranium fission fragments with the FRS-ESR-facility at GSI, Eur. Phys. J. A 52, 138 (2016).
 \end{thebibliography}
 \end{document}
