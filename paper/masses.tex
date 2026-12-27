@@ -1,0 +1,194 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs,amsmath,graphicx,xcolor,microtype,url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+\newcommand{\nuc}[2]{$^{#1}$#2}
+\title{Estimated masses of neutron-rich nuclei with $A=101$ to 160\\in AME2020 are lower than later measurements}
+\author{Punith Prabhakar Reddy\\Independent Researcher}
+\date{Draft, \today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Atomic Mass Evaluation (AME) lists estimated masses for about a thousand nuclei that nobody has measured. Earlier work
+found these estimates accurate on average. We ask whether they are wrong in a consistent direction anywhere. We fixed a region
+and a set of rules using the 2003 to 2020 tables, then tested them on 54 nuclei that were estimates in AME2020 and have since
+been measured. The quoted errors hold up: 44 of the 54 measurements (81\%) are within one standard deviation. But in
+neutron-rich nuclei with mass numbers 101 to 160, all 11 test nuclei came out heavier than estimated, by a median of 115\,keV
+(one-sided sign test, $p=0.0005$). Outside that region it was 19 of 41. The test was not perfectly blind, and we had to correct
+six values in the compilation we used, so we report the result before and after each of those problems. We also give corrected
+masses for the 120 nuclei in the region without a measurement in our data, which the next evaluation can check.
+\end{abstract}
+
+\section{Introduction}
+
+Most nuclei involved in making heavy elements in neutron star mergers have never been weighed. Calculations fill the gap with
+mass models, or, closer to the known nuclei, with the estimates in the Atomic Mass Evaluation~\cite{ame1,ame2}. The evaluators
+make these by extending the trends of known masses and requiring the result to be as smooth as possible. The error they quote is
+a judgement about how far a mass could move before the surface looks distorted. Audi called this recipe ``unavoidably
+subjective'' but said it had proven itself, because the estimates agreed with new measurements ``in the great majority of
+cases''~\cite{audi}.
+
+Venkataramaniah et al.\ put numbers on that. They compared about 590 estimates with AME2020 and found a root-mean-square
+deviation of 0.29\,MeV, as good as or better than the seven mass models they tested, with deviations small over the whole
+chart~\cite{dae}. A longer journal paper followed in 2026~\cite{rpc}; we had access only to a summary of its abstract.
+An average like that can still hide a region where the estimates lean one way. That is what we look for here.
+
+There was a reason to expect it. \"Ayst\"o noted in 2012 that neutron-rich fission fragments were less bound than AME2003
+said~\cite{aysto}. The older masses came from beta-decay endpoints, which tend to come out low, and that would carry over to any
+estimate built on them. Penning traps have since replaced much of that data. We wanted to know whether the lean went away.
+
+\section{Method}
+
+\paragraph{Choosing the region.} We took the AME2003, 2012, 2016 and 2020 tables~\cite{ame03,ame12,ame16,ame2} and found every
+nucleus that is an estimate in one table and measured in the next. There are 337. Neutron-rich nuclei with $101\le A\le160$
+stood out (Table~\ref{tab:history}). We picked this region by looking at the data, so these tables are not evidence for it.
+
+\begin{table}[t]
+\centering\small
+\caption{Estimates that were measured by the next table. ``Heavier'' counts measured masses above the estimate. These
+data were used to choose the region.}
+\label{tab:history}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{All nuclei} & \multicolumn{2}{c}{Region} \\
+Tables & within $1\sigma$ & heavier & within $1\sigma$ & heavier \\
+\midrule
+2003 to 2012 & 145/211 & 118/211 & 15/45 & 44/45 \\
+2012 to 2016 & 43/55 & 27/55 & 14/15 & 8/15 \\
+2016 to 2020 & 58/71 & 41/71 & 6/10 & 9/10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Rules.} Before opening the test data we wrote down three predictions and the script that scores them, and committed
+both to a repository. (H1) Between 60\% and 85\% of all test nuclei fall within one standard deviation, combining the quoted and
+measurement errors. (H2) In the region, more than half are heavier than estimated, by a one-sided sign test at $p<0.05$. (H3)
+Adding 0.57 times the quoted error to each estimate in the region lowers the mean absolute error, with a 95\% bootstrap interval
+(resampled by element) above zero. The 0.57 is the median ratio of shift to quoted error in both the 2012 and 2016 tables.
+Neutron-rich means $Z$ below the integer closest to $A/(1.98+0.0155A^{2/3})$.
+
+\paragraph{Test data.} Qu et al.\ list 296 masses measured between 2021 and 2024~\cite{qu}. Of these, 55 were estimates in
+AME2020. We dropped \nuc{165}{Ir} because its source paper still marks it as an estimate. That leaves 54. We knew from a Canadian
+Penning Trap paper that \nuc{152}{Ce} and \nuc{153}{Ce} had come out heavier~\cite{orford}, so the rules exclude them from H2 and H3.
+
+\paragraph{Correcting the compilation.} We then checked the listed masses against the papers they came from, and could do so for
+41 of the 55. Six did not match: \nuc{95}{Ag}, \nuc{104}{Y}, \nuc{112}{Mo}, \nuc{115}{Tc}, \nuc{152}{Ce} and \nuc{153}{Ce}. In
+each the listed mass is too low by about 1.14\,keV per nucleon, or 110 to 175\,keV in total, which looks like a unit
+conversion slip. We use the original values, including those for Rb and Sr~\cite{rbsr}, Y, Zr and Mo~\cite{huk} and In~\cite{izzo}. The other 13 test values are taken from the compilation unchecked. None of
+them is in the region.
+
+\section{Results}
+
+\begin{table}[t]
+\centering\small
+\caption{The three predictions, scored with the compilation as printed and with values from the original papers. The
+printed column has 55 nuclei, the corrected one 54.}
+\label{tab:results}
+\begin{tabular}{lrr}
+\toprule
+& As printed & Corrected \\
+\midrule
+H1: within $1\sigma$ & 44/55 & 44/54 \\
+H2: heavier & 9/11 & 11/11 \\
+\quad one-sided $p$ & 0.033 & 0.0005 \\
+H3: gain (keV) & 52 & 75 \\
+\quad 95\% interval & $-29$ to 114 & 16 to 123 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig/region.pdf}
+\caption{Measured minus estimated mass for the region. Grey bars are the error quoted in AME2020. Open circles are the two
+nuclei excluded from the test because we knew their result beforehand.}
+\label{fig:region}
+\end{figure}
+
+\paragraph{The quoted errors are fair.} 44 of 54 measurements are within one standard deviation and one is beyond two. If
+anything the errors are a little generous. Some of these nuclei are not independent: 11 of the heavy proton-rich ones come from a
+single paper that ties them to a few directly measured ytterbium masses through known decay energies~\cite{lyk}. Counting each
+group with the same shift once gives 34 of 44 (77\%).
+
+\paragraph{The region leans one way.} All 11 nuclei are heavier than estimated (Figure~\ref{fig:region}), and so are the two
+cerium isotopes we left out. The median shift is 115\,keV. Most are inside the quoted error, which is why a check of the errors
+alone would not notice anything. In the rest of the chart 19 of 41 are heavier, about what chance gives
+(Figure~\ref{fig:chart}).
+
+\paragraph{The correction helps, with a caveat.} Adding $0.57\sigma$ lowers the mean absolute error from 189 to 114\,keV. This
+leans on \nuc{115}{Tc}, whose measurement has an error of 874\,keV~\cite{wang}. An older value for it, $-56320\pm316$\,keV as quoted
+in the same paper, is lighter than the estimate. With that value H2 becomes 10 of 11 ($p=0.006$) and the interval for H3
+includes zero ($-16$ to 112\,keV).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig/chart.pdf}
+\caption{Nuclei that went from estimated to measured, from the 2012 and 2016 tables and the 2021 to 2024 data. Light grey is
+measured in AME2020.}
+\label{fig:chart}
+\end{figure}
+
+\section{What could be wrong}
+
+\paragraph{The test was not fully blind.} The results for \nuc{154}{Ce} and \nuc{106}{Zr} had turned up in our literature search
+before we wrote the rules, and we failed to list them. Without them H2 is 9 of 9 ($p=0.002$).
+
+\paragraph{The corrections came after the first result.} We only went back to the original papers after scoring the compilation as
+printed. Two signs changed, \nuc{104}{Y} and \nuc{112}{Mo}, and both changed in favour of H2. We checked every value whose
+source we could open, whatever its sign, and the script and rules did not change. Table~\ref{tab:results} shows both versions
+for this reason.
+
+\paragraph{The sample is small.} It is 11 nuclei from 8 elements. Neighbouring estimates come from the same smooth surface,
+so if one is low the next probably is too, and the sign test's $p$-value is too optimistic. The signs of \nuc{112}{Mo},
+\nuc{115}{Tc} and \nuc{133}{In} are also uncertain, since their shifts are smaller than their measurement errors.
+
+\paragraph{We do not know the cause.} Old endpoint data can explain 2003. We have not shown that it explains the later tables.
+The known masses may curve in a way that a smooth extension misses, but we did not test that.
+
+\section{Predictions}
+
+The file \texttt{data/predictions.csv} gives a corrected mass for each of the 120 nuclei in the region that are estimates in
+AME2020 and have no measurement in our data, which end in 2024. The quoted errors run from 200 to 700\,keV, so the corrections are roughly 110 to
+400\,keV. One of them, \nuc{151}{Ba}, was measured while we were working and agrees with the original AME2020 estimate to
+14\,keV~\cite{ba}. That counts against the correction. Others may have been measured since 2024 without our noticing.
+
+For the next evaluation we predict that more than half of the newly measured nuclei on this list, leaving out \nuc{151}{Ba}, will be
+heavier than AME2020 estimated, and that the corrected masses will have the lower mean absolute error. If either fails, the
+correction should not be used. We would not use it far from the measured nuclei in any case, because the test only covers
+nuclei that experiments have been able to reach.
+
+\section{Conclusion}
+
+AME2020's estimated masses are about as accurate as they claim to be. In neutron-rich nuclei with $A=101$ to 160 they also seem to
+sit too low, by around 100\,keV. That is within the quoted error for any one nucleus, but it matters if a calculation
+uses many of them and treats the errors as independent.
+
+\section*{Data and code}
+The tables, original values with sources, rules, scripts and predictions are in the project repository.
+\pending{add Zenodo DOI. Check the licence of the AME files before including them.}
+
+\section*{Use of AI}
+Claude (Anthropic) was used to search the literature, write and run the analysis code, extract values from the papers, and
+draft this text. \pending{Punith: say what you checked yourself, and edit this to be accurate before posting.}
+
+\small
+\begin{thebibliography}{99}
+\bibitem{ame1} W.\,J.~Huang et al., The AME 2020 atomic mass evaluation (I), Chinese Phys. C 45, 030002 (2021).
+\bibitem{ame2} M.~Wang et al., The AME 2020 atomic mass evaluation (II), Chinese Phys. C 45, 030003 (2021).
+\bibitem{audi} G.~Audi, A lecture on the evaluation of atomic masses, arXiv:nucl-ex/0302020 (updated 2004).
+\bibitem{dae} K.~Venkataramaniah et al., How good are the Audi-Wapstra extrapolations for atomic mass predictions?, Proc. DAE Symp. Nucl. Phys. 69, 87 (2025).
+\bibitem{rpc} K.~Venkataramaniah et al., On the precision and accuracy of Audi-Wapstra-Wang extrapolations for nuclear mass predictions, Radiat. Phys. Chem. 244, 113697 (2026).
+\bibitem{aysto} J.~\"Ayst\"o, Precision mass measurements of neutron-rich nuclei between $N=50$ and 82, arXiv:1210.6567 (2012).
+\bibitem{ame03} G.~Audi, A.\,H.~Wapstra and C.~Thibault, The AME2003 atomic mass evaluation (II), Nucl. Phys. A 729, 337 (2003).
+\bibitem{ame12} M.~Wang et al., The AME2012 atomic mass evaluation (II), Chinese Phys. C 36, 1603 (2012).
+\bibitem{ame16} M.~Wang et al., The AME2016 atomic mass evaluation (II), Chinese Phys. C 41, 030003 (2017).
+\bibitem{qu} X.~Qu et al., Benchmarking nuclear energy density functionals with new mass data, arXiv:2505.09914 (2025).
+\bibitem{orford} R.~Orford et al., Searching for the origin of the rare-earth peak with precision mass measurements across Ce--Eu isotopic chains, Phys. Rev. C 105, L052802 (2022).
+\bibitem{lyk} E.\,M.~Lykiardopoulou et al., Exploring the limits of existence of proton-rich nuclei in the $Z=70$--82 region, Phys. Rev. C 107, 024311 (2023).
+\bibitem{wang} K.\,L.~Wang et al., Mass measurements of neutron-rich nuclei near $N=70$, Phys. Rev. C 109, 035806 (2024).
+\bibitem{ba} S.~Rausch et al., Probing the evolution of deformation beyond $N=90$ and the astrophysical r-process through high-precision mass measurements of neutron-rich $^{146-151}$Ba, arXiv:2612.07157 (2026).
+\bibitem{rbsr} I.~Mukul et al., Examining the nuclear mass surface of Rb and Sr isotopes in the $A\approx104$ region via precision mass measurements, Phys. Rev. C 103, 044320 (2021).
+\bibitem{huk} M.~Hukkanen et al., Precision mass measurements in the zirconium region pin down the mass surface across the neutron midshell at $N=66$, arXiv:2402.12107 (2024).
+\bibitem{izzo} C.~Izzo et al., Mass measurements of neutron-rich indium isotopes for r-process studies, Phys. Rev. C 103, 025811 (2021).
+\end{thebibliography}
+\end{document}
